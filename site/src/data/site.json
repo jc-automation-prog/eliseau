@@ -1,0 +1,25 @@
+{
+  "naam": "Eliseau",
+  "bedrijf": "Eliseau VOF",
+  "persoon": "Nathalie Delen",
+  "ondertitel": "Nathalie Delen — Zelfstandig Verpleegkundige",
+  "over": "Eliseau VOF biedt persoonlijke en professionele verpleegkundige zorg op maat, met aandacht voor elke patiënt. Nathalie Delen staat als zelfstandig verpleegkundige in voor kwaliteitsvolle zorg, dichtbij en vertrouwd.",
+  "diensten": [
+    "Verpleegkundige zorg",
+    "Wondzorg",
+    "Diabeteszorg en -begeleiding",
+    "Psychiatrische verpleegkunde",
+    "Medicatiebegeleiding en -toediening",
+    "Opvolging van chronische aandoeningen",
+    "Persoonlijke verzorging"
+  ],
+  "contact": {
+    "tel": "0491 45 51 94",
+    "telLink": "+32491455194",
+    "email": "info@eliseau.com",
+    "iban": "BE08 7380 5020 6313",
+    "linkedin": "https://www.linkedin.com/in/nathalie-delen-08781a10b/",
+    "whatsapp": "https://wa.me/32491455194"
+  },
+  "adminUrl": "https://app.eliseau.com"
+}

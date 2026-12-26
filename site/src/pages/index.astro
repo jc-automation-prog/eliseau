@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+const c = site.contact;
+const jaar = new Date().getFullYear();
+---
+<Layout>
+  <header class="hero">
+    <img src="/logo.png" alt={`Logo ${site.naam}`} />
+    <h1>{site.naam}</h1>
+    <p>{site.ondertitel}</p>
+  </header>
+
+  <nav>
+    <a href="#over">Over ons</a>
+    <a href="#diensten">Diensten</a>
+    <a href="#contact">Contact</a>
+    <a href={site.adminUrl} target="_blank" rel="noopener">Admin</a>
+  </nav>
+
+  <main>
+    <section id="over" class="card">
+      <h2>Over {site.naam}</h2>
+      <p>{site.over}</p>
+    </section>
+
+    <section id="diensten" class="card">
+      <h2>Diensten</h2>
+      <ul>
+        {site.diensten.map((d) => <li>{d}</li>)}
+      </ul>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <p>
+        <strong>{site.bedrijf}</strong><br />
+        {site.persoon} — zelfstandig verpleegkundige
+      </p>
+      <p>
+        Tel: <a href={`tel:${c.telLink}`}>{c.tel}</a><br />
+        E-mail: <a href={`mailto:${c.email}`}>{c.email}</a><br />
+        IBAN: {c.iban}<br />
+        LinkedIn: <a href={c.linkedin} target="_blank" rel="noopener">{site.persoon}</a>
+      </p>
+      <p>Voor een afspraak of meer info, neem gerust contact op.</p>
+      <a class="button" href={`mailto:${c.email}`}>Stuur een e-mail</a>
+      <a class="button whatsapp" href={c.whatsapp} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.58-.487-.501-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.288.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.486 2 2 6.486 2 12.004c0 2.116.675 4.076 1.823 5.683L2.6 21.4l3.822-1.198A9.953 9.953 0 0 0 12.004 22C17.52 22 22 17.52 22 12.004 22 6.486 17.52 2 12.004 2zm0 18.15a8.11 8.11 0 0 1-4.15-1.137l-.298-.177-2.46.772.78-2.398-.193-.31a8.125 8.125 0 0 1-1.25-4.3c0-4.49 3.653-8.142 8.142-8.142 4.49 0 8.142 3.653 8.142 8.142 0 4.49-3.653 8.142-8.142 8.142z"/></svg>
+        WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <footer>&copy; {jaar} {site.bedrijf} — Alle rechten voorbehouden</footer>
+</Layout>
