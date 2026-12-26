@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/jc-automation-prog/eliseau-app
+          image: ghcr.io/jc-automation-prog/eliseau-streamlit
           ports:
             - containerPort: 8501
           readinessProbe:
