@@ -6,9 +6,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/jc-automation-prog/eliseau-site.git
+    repoURL: https://github.com/jc-automation-prog/eliseau.git
     targetRevision: main
-    path: deploy/k8s
+    path: deploy/site/k8s
   destination:
     server: https://kubernetes.default.svc
     namespace: eliseau-site

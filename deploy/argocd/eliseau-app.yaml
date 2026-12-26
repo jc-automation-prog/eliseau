@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: eliseau-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/jc-automation-prog/eliseau.git
+    targetRevision: main
+    path: deploy/app/k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: eliseau-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -3,54 +3,142 @@ import Layout from '../layouts/Layout.astro';
 import site from '../data/site.json';
 const c = site.contact;
 const jaar = new Date().getFullYear();
+const beschrijving = [
+  'Gezondheidszorg die u thuis of op locatie opvolgt, met oog voor wat bij u past.',
+  'Zorgvuldige opvolging en verzorging van wonden, volgens de laatste richtlijnen.',
+  'Praktische ondersteuning en opvolging bij diabetes, in overleg met uw arts.',
+  'Zorg en begeleiding voor mensen met psychische kwetsbaarheid.',
+  'Klaarzetten, toedienen en opvolgen van medicatie, veilig en overzichtelijk.',
+  'Vaste aanpak en opvolging bij langdurige aandoeningen.',
+  'Hulp bij dagelijkse verzorging, met respect voor privacy en eigen ritme.',
+];
+const stappen = [
+  ['Kennismaking', 'Neem contact op per telefoon, WhatsApp of mail. We bespreken kort wat u nodig heeft.'],
+  ['Afspraak', 'We leggen samen vast wanneer en waar de zorg plaatsvindt.'],
+  ['Zorg en opvolging', 'U krijgt vaste, persoonlijke zorg en we blijven in overleg met uw arts en omgeving.'],
+];
+const marquee = [...site.diensten, 'Thuiszorg', 'Rusthuizen', 'Prikcentra', 'Vaccinaties'];
+const wa = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.58-.487-.501-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.288.173-1.413-.074-.124-.272-.198-.57-.347zM12.004 2C6.486 2 2 6.486 2 12.004c0 2.116.675 4.076 1.823 5.683L2.6 21.4l3.822-1.198A9.953 9.953 0 0 0 12.004 22C17.52 22 22 17.52 22 12.004 22 6.486 17.52 2 12.004 2zm0 18.15a8.11 8.11 0 0 1-4.15-1.137l-.298-.177-2.46.772.78-2.398-.193-.31a8.125 8.125 0 0 1-1.25-4.3c0-4.49 3.653-8.142 8.142-8.142 4.49 0 8.142 3.653 8.142 8.142 0 4.49-3.653 8.142-8.142 8.142z';
+const mailPath = 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.6 19.6 7H4.4zM4 17h16V9.2l-8 5.8-8-5.8V17z';
 ---
 <Layout>
-  <header class="hero">
-    <img src="/logo.png" alt={`Logo ${site.naam}`} />
-    <h1>{site.naam}</h1>
-    <p>{site.ondertitel}</p>
-  </header>
-
-  <nav>
-    <a href="#over">Over ons</a>
-    <a href="#diensten">Diensten</a>
-    <a href="#contact">Contact</a>
-    <a href={site.adminUrl} target="_blank" rel="noopener">Admin</a>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="/logo.png" alt="" />{site.naam}</a>
+      <button class="burger" aria-label="Menu">&#9776;</button>
+      <div class="menu">
+        <a href="#over">Over mij</a>
+        <a href="#diensten">Diensten</a>
+        <a href="#werkwijze">Werkwijze</a>
+        <a class="pill" href="#contact">Contact</a>
+      </div>
+    </div>
   </nav>
 
-  <main>
-    <section id="over" class="card">
-      <h2>Over {site.naam}</h2>
-      <p>{site.over}</p>
-    </section>
+  <header class="hero" id="top">
+    <div class="blob" style="width:420px;height:420px;background:#4fa5a0;top:-80px;right:-80px"></div>
+    <div class="blob" style="width:320px;height:320px;background:#8fe0d8;bottom:-60px;left:-60px"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" style="color:#8fe0d8">Zelfstandig verpleegkundige</span>
+        <h1>Persoonlijke zorg, <span class="grad">dichtbij en vertrouwd.</span></h1>
+        <p class="lead">{site.over}</p>
+        <a class="btn light" href="#contact">Neem contact op</a>
+        <a class="btn ghost" href="#diensten">Bekijk diensten</a>
+      </div>
+      <img class="hero-logo" src="/logo.png" alt={`Logo ${site.naam}`} />
+    </div>
+  </header>
 
-    <section id="diensten" class="card">
-      <h2>Diensten</h2>
-      <ul>
-        {site.diensten.map((d) => <li>{d}</li>)}
-      </ul>
-    </section>
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      {[...marquee, ...marquee].map((m) => <span>{m} <i>&bull;</i></span>)}
+    </div>
+  </div>
 
-    <section id="contact" class="card">
-      <h2>Contact</h2>
-      <p>
-        <strong>{site.bedrijf}</strong><br />
-        {site.persoon} — zelfstandig verpleegkundige
-      </p>
-      <p>
-        Tel: <a href={`tel:${c.telLink}`}>{c.tel}</a><br />
-        E-mail: <a href={`mailto:${c.email}`}>{c.email}</a><br />
-        IBAN: {c.iban}<br />
-        LinkedIn: <a href={c.linkedin} target="_blank" rel="noopener">{site.persoon}</a>
-      </p>
-      <p>Voor een afspraak of meer info, neem gerust contact op.</p>
-      <a class="button" href={`mailto:${c.email}`}>Stuur een e-mail</a>
-      <a class="button whatsapp" href={c.whatsapp} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.58-.487-.501-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.288.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.486 2 2 6.486 2 12.004c0 2.116.675 4.076 1.823 5.683L2.6 21.4l3.822-1.198A9.953 9.953 0 0 0 12.004 22C17.52 22 22 17.52 22 12.004 22 6.486 17.52 2 12.004 2zm0 18.15a8.11 8.11 0 0 1-4.15-1.137l-.298-.177-2.46.772.78-2.398-.193-.31a8.125 8.125 0 0 1-1.25-4.3c0-4.49 3.653-8.142 8.142-8.142 4.49 0 8.142 3.653 8.142 8.142 0 4.49-3.653 8.142-8.142 8.142z"/></svg>
-        WhatsApp
-      </a>
-    </section>
-  </main>
+  <section id="over" class="about">
+    <div class="blob" style="width:360px;height:360px;background:#b9e3dd;top:40px;right:-100px"></div>
+    <div class="wrap">
+      <div data-reveal>
+        <span class="eyebrow">Over mij</span>
+        <h2>Kwaliteitsvolle zorg <span class="grad-dark">met aandacht.</span></h2>
+        <p>
+          Ik ben {site.persoon}, zelfstandig verpleegkundige en zaakvoerder van {site.bedrijf}. Ik werk
+          in de thuiszorg en heb ervaring in rusthuizen, prikcentra en bij vaccinaties. Zorg is voor mij
+          nabij zijn: luisteren, duidelijk zijn en doen wat ik zeg.
+        </p>
+      </div>
+      <div class="stats" data-reveal data-delay="0.15">
+        <div class="stat"><b data-count="4">4</b><small>werkterreinen: thuiszorg, rusthuizen, prikcentra, vaccinaties</small></div>
+        <div class="stat"><b data-count="7">7</b><small>zorgdomeinen</small></div>
+        <div class="stat"><b data-count="1">1</b><small>vast aanspreekpunt</small></div>
+        <div class="stat"><b data-count="100">100</b><small>% persoonlijke aandacht</small></div>
+      </div>
+    </div>
+  </section>
 
-  <footer>&copy; {jaar} {site.bedrijf} — Alle rechten voorbehouden</footer>
+  <section id="diensten" class="services">
+    <div class="blob" style="width:380px;height:380px;background:#4fa5a0;bottom:-120px;left:-100px;opacity:.3"></div>
+    <div class="wrap">
+      <div data-reveal>
+        <span class="eyebrow">Diensten</span>
+        <h2>Waarvoor u bij mij <span class="grad-dark">terechtkunt.</span></h2>
+      </div>
+      <div class="grid">
+        {site.diensten.map((d, i) => (
+          <article class="card" data-reveal data-delay={(i % 3) * 0.1}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{d}</h3>
+            <p>{beschrijving[i]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="werkwijze" class="how">
+    <div class="wrap">
+      <div data-reveal>
+        <span class="eyebrow">Werkwijze</span>
+        <h2>Zo gaat het <span class="grad-dark">in zijn werk.</span></h2>
+      </div>
+      <ol class="timeline">
+        {stappen.map(([t, p]) => (
+          <li>
+            <h3>{t}</h3>
+            <p>{p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="blob" style="width:420px;height:420px;background:#4fa5a0;top:-100px;left:-100px"></div>
+    <div class="blob" style="width:320px;height:320px;background:#8fe0d8;bottom:-80px;right:-60px"></div>
+    <div class="wrap">
+      <div data-reveal>
+        <span class="eyebrow" style="color:#8fe0d8">Contact</span>
+        <h2>Laat van <span class="grad">u horen.</span></h2>
+        <p>Voor een kennismaking of een afspraak kunt u mij bereiken via onderstaande kanalen.</p>
+        <a class="btn wa" href={c.whatsapp} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={wa} /></svg>WhatsApp
+        </a>
+        <a class="btn light" href={`mailto:${c.email}`}>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={mailPath} /></svg>{c.email}
+        </a>
+        <p class="meta">
+          Tel <a class="plain" href={`tel:${c.telLink}`}>{c.tel}</a> &middot;
+          <a class="plain" href={c.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; {jaar} {site.bedrijf}</span>
+      <a href={site.adminUrl} target="_blank" rel="noopener">Beheer</a>
+    </div>
+  </footer>
 </Layout>

@@ -1,0 +1,9 @@
+.git
+.github
+.streamlit
+deploy
+__pycache__
+*.pyc
+klanten
+facturen.csv
+README.md

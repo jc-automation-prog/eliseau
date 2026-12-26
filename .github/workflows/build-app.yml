@@ -1,9 +1,9 @@
-name: Build & deploy
+name: Build & deploy app
 
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'deploy/nginx.conf', 'Dockerfile', '.github/workflows/build.yml']
+    paths: ['app/**', '.github/workflows/build-app.yml']
   workflow_dispatch:
 
 permissions:
@@ -30,20 +30,20 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: .
+          context: app
           push: true
           tags: |
-            ghcr.io/jc-automation-prog/eliseau-site:${{ github.sha }}
-            ghcr.io/jc-automation-prog/eliseau-site:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+            ghcr.io/jc-automation-prog/eliseau-app:${{ github.sha }}
+            ghcr.io/jc-automation-prog/eliseau-app:latest
+          cache-from: type=gha,scope=app
+          cache-to: type=gha,mode=max,scope=app
 
       # ArgoCD picks up the new tag from git (GitOps).
       - name: Bump image tag
         run: |
-          sed -i "s/newTag: .*/newTag: ${GITHUB_SHA}/" deploy/k8s/kustomization.yaml
+          sed -i "s/newTag: .*/newTag: ${GITHUB_SHA}/" deploy/app/k8s/kustomization.yaml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "deploy: eliseau-site ${GITHUB_SHA::7} [skip ci]"
+          git commit -am "deploy: eliseau-app ${GITHUB_SHA::7} [skip ci]"
           git pull --rebase
           git push
