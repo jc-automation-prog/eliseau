@@ -7,4 +7,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/jc-automation-prog/eliseau-site
-    newTag: 44ca00ae89aaaae8e79b608bd5a55da3c22fb1e8
+    newTag: e97f627ba1b7f5733314b8bfbb496389c6668db2
