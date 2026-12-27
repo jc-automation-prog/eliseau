@@ -17,7 +17,7 @@ const stappen = [
   ['Afspraak', 'We leggen samen vast wanneer en waar de zorg plaatsvindt.'],
   ['Zorg en opvolging', 'U krijgt vaste, persoonlijke zorg en we blijven in overleg met uw arts en omgeving.'],
 ];
-const marquee = [...site.diensten, 'Thuiszorg', 'Rusthuizen', 'Prikcentra', 'Vaccinaties'];
+const marquee = [...site.diensten, 'Thuiszorg', 'Rusthuizen', 'Prikcentra', 'Vaccinaties', 'Psychiatrische zorg'];
 const wa = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.58-.487-.501-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.288.173-1.413-.074-.124-.272-.198-.57-.347zM12.004 2C6.486 2 2 6.486 2 12.004c0 2.116.675 4.076 1.823 5.683L2.6 21.4l3.822-1.198A9.953 9.953 0 0 0 12.004 22C17.52 22 22 17.52 22 12.004 22 6.486 17.52 2 12.004 2zm0 18.15a8.11 8.11 0 0 1-4.15-1.137l-.298-.177-2.46.772.78-2.398-.193-.31a8.125 8.125 0 0 1-1.25-4.3c0-4.49 3.653-8.142 8.142-8.142 4.49 0 8.142 3.653 8.142 8.142 0 4.49-3.653 8.142-8.142 8.142z';
 const mailPath = 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.6 19.6 7H4.4zM4 17h16V9.2l-8 5.8-8-5.8V17z';
 ---
@@ -64,12 +64,12 @@ const mailPath = 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0
         <h2>Kwaliteitsvolle zorg <span class="grad-dark">met aandacht.</span></h2>
         <p>
           Ik ben {site.persoon}, zelfstandig verpleegkundige en zaakvoerder van {site.bedrijf}. Ik werk
-          in de thuiszorg en heb ervaring in rusthuizen, prikcentra en bij vaccinaties. Zorg is voor mij
+          in de thuiszorg en heb ervaring in rusthuizen, prikcentra, bij vaccinaties en in de psychiatrische zorg. Zorg is voor mij
           nabij zijn: luisteren, duidelijk zijn en doen wat ik zeg.
         </p>
       </div>
       <div class="stats" data-reveal data-delay="0.15">
-        <div class="stat"><b data-count="4">4</b><small>werkterreinen: thuiszorg, rusthuizen, prikcentra, vaccinaties</small></div>
+        <div class="stat"><b data-count="5">5</b><small>werkterreinen: thuiszorg, rusthuizen, prikcentra, vaccinaties, psychiatrische zorg</small></div>
         <div class="stat"><b data-count="7">7</b><small>zorgdomeinen</small></div>
         <div class="stat"><b data-count="1">1</b><small>vast aanspreekpunt</small></div>
         <div class="stat"><b data-count="100">100</b><small>% persoonlijke aandacht</small></div>
